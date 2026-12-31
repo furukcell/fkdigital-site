@@ -175,10 +175,10 @@ const T=gl.getUniformLocation(P,'t'),F=gl.getUniformLocation(P,'f');
 ciz=t=>{const r=ic.getBoundingClientRect();gl.uniform1f(K,k);gl.uniform1f(SAG,Math.min(S[0],(innerWidth-r.left)/r.width*S[0]));gl.uniform1f(T,t);gl.uniform2f(F,-999,-999);gl.drawArrays(gl.TRIANGLES,0,3)}}
 matchMedia('(max-aspect-ratio:1/1)').onchange=()=>location.reload();
 Promise.all([foto.decode(),$('#aksam').decode()]).then(()=>{kur();let once=performance.now();
-(function dongu(z){const yl=$('#yol');const fazla=ic.offsetWidth-innerWidth;
+const dongu=z=>{const yl=$('#yol');const fazla=ic.offsetWidth-innerWidth;
 if(D){const s=$('#sahne');ic.style.left='0';ic.style.transform='translate('+(-Math.max(0,fazla)*.4)+'px,'+(-Math.max(0,ic.offsetHeight-s.offsetHeight))+'px)'}else if(fazla>0){ic.style.left='0';ic.style.transform='translateX('+(-fazla*.5)+'px)'}
 const hedef=Math.min(1,Math.max(0,-yl.getBoundingClientRect().top/(yl.offsetHeight-innerHeight)));k=az?hedef:k+(hedef-k)*.09;
-ciz(az?0:z/1000);kartlar();requestAnimationFrame(dongu)})(once)});
+ciz(az?0:z/1000);kartlar();if(!document.hidden)requestAnimationFrame(dongu)};dongu(once);document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(dongu)});});
 document.querySelectorAll('[data-git]').forEach(d=>d.addEventListener('click',()=>{$('#s-kapali').checked=true;const yl=$('#yol');
 scrollTo({top:yl.offsetTop+(+$('#k-'+d.dataset.git).dataset.a+.09)*(yl.offsetHeight-innerHeight),behavior:'smooth'})}));
 const suz=f=>{document.querySelectorAll('.ilan').forEach(i=>i.hidden=i.dataset.tur!==f);document.querySelectorAll('#sekme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f))};
