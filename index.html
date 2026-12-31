@@ -5,7 +5,7 @@ body{margin:0;background:#081321;color:#eef5fb;font:300 16px/1.6 Sora,sans-serif
 a{color:inherit;text-decoration:none}
 #bg{position:fixed;inset:0;width:100%;height:100lvh;object-fit:cover}
 #marka{position:fixed;z-index:9;left:14px;top:calc(14px + env(safe-area-inset-top,0px));display:flex;gap:9px;align-items:center;padding:9px 18px;border-radius:99px;background:#0b1a2dbb;border:1px solid #fff2;backdrop-filter:blur(10px)}#marka img{height:28px}
-#yol{height:980vh;position:relative}#sabit{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#yol{height:calc((var(--web-card-count, 8) + .35)*100svh);position:relative}#sabit{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #giris{position:absolute;inset:0;text-align:center}
 #sarkac{position:absolute;left:50%;top:0;transform-origin:top;animation:s 5s ease-in-out infinite alternate;width:0}
 #sarkac:before{content:"";position:absolute;left:-1px;width:2px;height:24vh;background:linear-gradient(#0000,#2ee6c5);box-shadow:0 0 12px #2ee6c5}
@@ -110,18 +110,20 @@ $('#wa').href='https://wa.me/'+NUMARA+'?text='+encodeURIComponent('Merhaba, web 
 const V=$('#vitrin');
 V.innerHTML=SITELER.map(([a,t,r])=>`<article class="kart"><img class="fon" src="${r}" alt=""><img src="${r}" alt="${a}"><div><b>${a}</b><span>${t}</span></div></article>`).join('');
 const K=[...V.children],n=K.length;
+// Web tasarımları için her kart bir ekranlık kaydırma alanı: boş uzun hero runway yok.
+$('#yol').style.setProperty('--web-card-count',n);
 let k=0,son=-9,kw=0,kh=0,sonKay=0;
 addEventListener('scroll',()=>sonKay=performance.now(),{passive:true});
 addEventListener('resize',()=>{son=-9;kw=0;cerceve&&cerceve.remove();cerceve=null;canli=-1});
 function kaydir(){const y=$('#yol'),p=Math.min(1,Math.max(0,-y.getBoundingClientRect().top/(y.offsetHeight-innerHeight)));k+=(p-k)*.18;if(Math.abs(p-k)<.0005)k=p;if(k===son)return;son=k;
 if(!kw){kw=K[0].clientWidth;kh=K[0].clientHeight}
-const g=Math.min(1,k/.18);$('#giris').style.cssText=`opacity:${1-g};transform:translateY(${-g*30}vh)`;
-V.style.opacity=Math.min(1,Math.max(0,(k-.1)/.1));
-const x=Math.min(n-1,Math.max(-1,(k-.2)/.77*n-1)),f=x-Math.floor(x),i=x+(f*f*(3-2*f)-f)*.6; // ortada hafif oyalanır
-V.style.setProperty('--akis',(x*240)+'px');
-K.forEach((e,j)=>{const d=j-i,r=kw*.95,h=kh;e.style.visibility=Math.abs(d)>2?'hidden':'';
-e.style.transform=`translateY(${d*h*.55}px) translateZ(${-r}px) rotateY(${d*62}deg) translateZ(${r}px) rotateZ(${-d*5}deg)`;
-e.style.zIndex=100-Math.round(Math.abs(d)*10);e.style.opacity=Math.max(0,1-Math.abs(d)*.38)})}
+const hero=Math.min(1,k/.08);$('#giris').style.cssText=`opacity:${1-hero};transform:translateY(${-hero*18}vh)`;
+V.style.opacity=Math.min(1,Math.max(0,(k-.04)/.04));
+// Kart indeksini yuvarla: bir kaydırmada sonraki tasarım ortada tam oturur.
+const i=Math.min(n-1,Math.max(0,Math.round((k-.08)/.92*(n-1))));
+K.forEach((e,j)=>{const d=j-i,r=kw*.55,h=kh;e.style.visibility=Math.abs(d)>0?'hidden':'';
+e.style.transform=`translateY(0) translateZ(${-r}px) rotateY(0deg) translateZ(${r}px) rotateZ(0deg)`;
+e.style.zIndex=100;e.style.opacity=j===i?1:0})}
 // Arka plan: hareket yalnız turkuaz ve amber (renkli) piksellerde, yani hatların üstünde
 const c=$('#bg'),gl=c.getContext('webgl'),dik=matchMedia('(max-aspect-ratio:1/1)'),foto=new Image();
 let U;
@@ -144,7 +146,7 @@ const az=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const yukle2=(f,a)=>{f.src='s/'+a+'.html'};
 let canli=-1,cerceve,basla=0;
 function oynat(z){const y=$('#yol').getBoundingClientRect(),x=Math.min(n-1,(k-.2)/.77*n-1),j=Math.round(Math.max(0,x));
-const hedef=$('#tam').hidden&&k>.2&&y.bottom>innerHeight*.6&&Math.abs(x-j)<.3?j:-1;
+const hedef=$('#tam').hidden&&!dik.matches&&k>.12&&y.bottom>innerHeight*.6&&Math.abs(x-j)<.3?j:-1;
 if(hedef!==canli&&(hedef<0||z-sonKay>300)){cerceve&&cerceve.remove();cerceve=null;canli=hedef;$('#gez').hidden=hedef<0;
 if(hedef>=0){const e=K[hedef],dik=innerHeight>innerWidth,W=dik?390:1280,o=e.clientWidth/W,f=document.createElement('iframe');
 f.width=W;f.height=(e.clientHeight-(dik?66:0))/o;f.style.transform=`scale(${o})`;f.title=SITELER[hedef][0];
