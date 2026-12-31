@@ -108,7 +108,7 @@ const open_=v=>{$('ov').hidden=!v;$('btn').textContent=v?'✕':'☰';$('btn').se
 $('btn').onclick=()=>open_($('ov').hidden);$('ov').onclick=e=>{if(e.target.tagName=='A')open_(false)};
 let ea=0;
 function frame(t){
-if($('tahta').getBoundingClientRect().bottom<0){requestAnimationFrame(frame);return}
+if($('tahta').getBoundingClientRect().bottom<0){if(!document.hidden)requestAnimationFrame(frame);return}
 const m=document.querySelector('main'),pr=clamp(scrollY/(m.offsetHeight-innerHeight));
 cur+=(pr-cur)*.1;const pos=cur*(D.length-1);
 P.forEach((el,i)=>{const d=i-pos,a=Math.abs(d),s=clamp((a-.2)/.6),x=Math.sign(d)*s*s*(3-2*s)*135;
@@ -123,6 +123,6 @@ const r=$('tahta').getBoundingClientRect();
 if(r.top<innerHeight&&r.bottom>0){const p=clamp(-r.top/(r.height-innerHeight));ea+=(p-ea)*.12;
 $('bd').style.setProperty('--a',(still?360:clamp((ea-.04)/.6)*360)+'deg');
 $('bw').style.transform=still?'':`rotate(${(ea-.5)*40}deg) scale(${.92+clamp(ea/.7)*.08})`}
-requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
+if(!document.hidden)requestAnimationFrame(frame)}
+if(!document.hidden)requestAnimationFrame(frame);document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(frame)});
 </script></body></html>
