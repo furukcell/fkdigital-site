@@ -177,9 +177,12 @@ S.onpointerup=e=>{if(x0===null)return;const fark=e.clientX-x0,r=S.getBoundingCli
 if(Math.abs(fark)>30)git(sira+(fark<0?1:-1));else if(Math.abs(o)<=110){ac();return}else git(sira+Math.sign(o));oto()};
 git(0);oto();
 let kare=0;
+const mobilGPU=matchMedia('(max-aspect-ratio:1/1)');
 (function dongu(z){requestAnimationFrame(dongu);
-if(z-kare<32||!$('#tam').hidden)return;kare=z;
+// Mobilde daha düşük çizim sıklığı ve çözünürlük: scroll/3D animasyon korunurken GPU yükü azalır.
+const aralik=mobilGPU.matches?42:32;
+if(z-kare<aralik||!$('#tam').hidden||document.hidden)return;kare=z;
 kaydir();oynat(z);
-if(U){const d=Math.min(1,1280/c.clientWidth),w=c.clientWidth*d|0,h=c.clientHeight*d|0;if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}
+if(U){const d=mobilGPU.matches?.68:Math.min(.85,1280/c.clientWidth),w=c.clientWidth*d|0,h=c.clientHeight*d|0;if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}
 gl.uniform2f(U('e'),w,h);gl.uniform1f(U('t'),az?0:z/1000);gl.uniform1f(U('k'),k);gl.drawArrays(4,0,3)}})(0);
 </script></body></html>
