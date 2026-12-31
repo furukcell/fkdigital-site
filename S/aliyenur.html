@@ -84,9 +84,9 @@ gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(34962,gl.createBuffer());gl.buf
 const U=n=>gl.getUniformLocation(P,n);
 const drop=(x,y)=>{D.set([x,y,performance.now()/1000],dn++%8*3)};
 const img=new Image();img.onload=()=>{gl.bindTexture(3553,gl.createTexture());gl.texImage2D(3553,0,6408,6408,5121,img);[10242,10243].forEach(p=>gl.texParameteri(3553,p,33071));gl.texParameteri(3553,10241,9729);
-function f(){if(document.hidden)return;const W=cv.clientWidth,H=cv.clientHeight;if(cv.width!=W){cv.width=W}if(cv.height!=H){cv.height=H}gl.viewport(0,0,W,H);
+(function f(){if(document.hidden){requestAnimationFrame(f);return;}const W=cv.clientWidth,H=cv.clientHeight;if(cv.width!=W){cv.width=W}if(cv.height!=H){cv.height=H}gl.viewport(0,0,W,H);
 const a=W/H,ia=img.width/img.height,now=performance.now()/1000;gl.uniform2f(U('k'),Math.min(1,a/ia),Math.min(1,ia/a));gl.uniform1f(U('a'),a);
-gl.uniform3fv(U('d'),D.map((v,i)=>i%3<2?v:now-v));gl.drawArrays(4,0,3);requestAnimationFrame(f)})()};img.src=I.water;
+gl.uniform3fv(U('d'),D.map((v,i)=>i%3<2?v:now-v));gl.drawArrays(4,0,3);requestAnimationFrame(f)})();};img.src=I.water;
 let last=0;const touch=e=>{if(performance.now()-last<110)return;last=performance.now();const r=cv.getBoundingClientRect();drop((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)};
 $('hero').addEventListener('pointerdown',touch);$('hero').addEventListener('pointermove',touch);
 }
@@ -96,7 +96,7 @@ const hero=$('hero'),F=[[.08,.06],[.3,.03],[.72,.05],[.92,.13],[.06,.25],[.84,.2
 let m=null;
 hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()}});
 hero.addEventListener('pointerdown',e=>{const r=hero.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()}});
-function move(){if(document.hidden)return;const W=hero.clientWidth,H=hero.clientHeight,t=performance.now()/1000;
+(function move(){if(document.hidden){requestAnimationFrame(move);return;}const W=hero.clientWidth,H=hero.clientHeight,t=performance.now()/1000;
 F.forEach(p=>{const push=(x,y,max,k)=>{const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)||1;if(d<max){const g=Math.atan2(dy,dx)+(Math.random()-.5)*.9;k*=p.z;p.u+=Math.cos(g)*k;p.v+=Math.sin(g)*k;p.w+=(Math.random()-.5)*k*.8}};
 if(!still){p.u+=(p.hx*W-p.x)*.00008+Math.sin(t*p.f+p.q)*.004*p.z;p.v+=(p.hy*H-p.y)*.00008+Math.cos(t*p.f*1.37+p.q*2.3)*.004*p.z;
 if(m&&performance.now()-m.t<120)push(m.x,m.y,110,.45);
