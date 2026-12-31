@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /S/
+Disallow: /s/
+Sitemap: https://fkdigital.netlify.app/sitemap.xml
