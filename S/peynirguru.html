@@ -106,6 +106,6 @@ const r=$('tahta').getBoundingClientRect();
 if(r.top<innerHeight&&r.bottom>0){const p=clamp(-r.top/(r.height-innerHeight));ea+=(p-ea)*.12;
 $('bd').style.setProperty('--a',(still?360:clamp((ea-.04)/.6)*360)+'deg');
 $('bw').style.transform=still?'':`rotate(${(ea-.5)*40}deg) scale(${.92+clamp(ea/.7)*.08})`}
-requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
+if(!document.hidden)requestAnimationFrame(frame)}
+if(!document.hidden)requestAnimationFrame(frame);document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(frame)});
 </script></body></html>
