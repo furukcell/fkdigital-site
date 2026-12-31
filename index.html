@@ -5,7 +5,7 @@ body{margin:0;background:#081321;color:#eef5fb;font:300 16px/1.6 Sora,sans-serif
 a{color:inherit;text-decoration:none}
 #bg{position:fixed;inset:0;width:100%;height:100lvh;object-fit:cover}
 #marka{position:fixed;z-index:9;left:14px;top:calc(14px + env(safe-area-inset-top,0px));display:flex;gap:9px;align-items:center;padding:9px 18px;border-radius:99px;background:#0b1a2dbb;border:1px solid #fff2;backdrop-filter:blur(10px)}#marka img{height:28px}
-#yol{height:calc((var(--web-card-count, 8) + .35)*100svh);position:relative}#sabit{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#yol{height:835svh;position:relative}#sabit{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #giris{position:absolute;inset:0;text-align:center}
 #sarkac{position:absolute;left:50%;top:0;transform-origin:top;animation:s 5s ease-in-out infinite alternate;width:0}
 #sarkac:before{content:"";position:absolute;left:-1px;width:2px;height:24vh;background:linear-gradient(#0000,#2ee6c5);box-shadow:0 0 12px #2ee6c5}
@@ -111,7 +111,7 @@ const V=$('#vitrin');
 V.innerHTML=SITELER.map(([a,t,r])=>`<article class="kart"><img class="fon" src="${r}" alt=""><img src="${r}" alt="${a}"><div><b>${a}</b><span>${t}</span></div></article>`).join('');
 const K=[...V.children],n=K.length;
 // Web tasarımları için her kart bir ekranlık kaydırma alanı: boş uzun hero runway yok.
-$('#yol').style.setProperty('--web-card-count',n);
+$('#yol').style.height=((n+.35)*100)+'svh';
 let k=0,son=-9,kw=0,kh=0,sonKay=0;
 addEventListener('scroll',()=>sonKay=performance.now(),{passive:true});
 addEventListener('resize',()=>{son=-9;kw=0;cerceve&&cerceve.remove();cerceve=null;canli=-1});
