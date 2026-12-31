@@ -94,6 +94,6 @@ tg.moveTo(x+48*s,y);tg.arc(x,y,48*s,0,7);tg.fill()}
 g.clearRect(0,0,900,900);g.drawImage(empty,0,0,900,900);
 g.globalAlpha=1-clamp((eaten-.88)/.08);g.drawImage(top_,0,0);g.globalAlpha=1;
 if(!still)cv.style.transform=`rotate(${(eaten-.5)*100}deg)`}
-requestAnimationFrame(eat)}
-eat();
+if(!document.hidden)requestAnimationFrame(eat)}
+eat();document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(eat)});
 </script></body></html>
