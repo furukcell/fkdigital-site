@@ -25,7 +25,9 @@ section{position:relative;padding:70px 20px;max-width:1000px;margin:auto;text-al
 .kart img{position:absolute;inset:0;object-fit:contain;object-position:center}.kart .fon{object-fit:cover;filter:blur(24px) brightness(.45);scale:1.2}
 @media(max-aspect-ratio:1/1){#vitrin{--w:min(70vw,44svh)}.kart{aspect-ratio:3/5;margin-top:calc(var(--w)*-.833)}.kart img:not(.fon){object-fit:cover;object-position:top}}
 @media(min-aspect-ratio:1/1){#vitrin{--w:min(72vw,640px,110svh)}.kart div{right:auto;width:30%;background:none;text-shadow:0 2px 8px #000}}
-@media(max-aspect-ratio:1/1){.kart img:not(.fon){height:calc(100% - 66px)}.kart div{height:66px;box-sizing:border-box;padding:10px 14px;background:#06111f}}
+@media(max-aspect-ratio:1/1){.kart img:not(.fon){height:calc(100% - 66px)}.kart div{height:66px;box-sizing:border-box;padding:10px 14px;background:#06111f}} 
+/* Mobil kaydırma performansı: blur ve ağır gölgeleri kapat */
+@media(max-aspect-ratio:1/1){.kart .fon{display:none}.kart{box-shadow:0 0 0 1px #2ee6c566;backface-visibility:hidden}.kart img:not(.fon){filter:none}}
 .kart iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .5s}.kart div{z-index:2}
 #gez{position:absolute;z-index:5;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));translate:-50%;padding:13px 28px;border:0;border-radius:99px;background:#2ee6c5;color:#04141c;font:600 15px Sora,sans-serif;white-space:nowrap}
 #tam{position:fixed;inset:0;z-index:20;background:#000}#tam iframe{width:100%;height:100%;border:0}#tam button{position:fixed;z-index:21;left:50%;translate:-50%;top:calc(8px + env(safe-area-inset-top,0px));padding:9px 20px;border-radius:99px;border:1px solid #fff6;background:#081321dd;color:#fff;font:600 14px Sora,sans-serif}[hidden]{display:none!important}
@@ -148,7 +150,7 @@ if(hedef>=0){const e=K[hedef],dik=innerHeight>innerWidth,W=dik?390:1280,o=e.clie
 f.width=W;f.height=(e.clientHeight-(dik?66:0))/o;f.style.transform=`scale(${o})`;f.title=SITELER[hedef][0];
 f.onload=()=>{f.style.opacity=1;basla=performance.now()};yukle2(f,SITELER[hedef][3]);e.appendChild(f);cerceve=f}}
 if(cerceve&&cerceve.style.opacity==1)try{const w=cerceve.contentWindow,d=w.document.documentElement,max=d.scrollHeight-w.innerHeight;
-if(max>0&&!az){d.style.scrollBehavior='auto';w.scrollTo(0,max*(.5-.5*Math.cos((z-basla)/7000)))}}catch(e){}}
+if(max>0&&!az&&!dik.matches){d.style.scrollBehavior='auto';w.scrollTo(0,max*(.5-.5*Math.cos((z-basla)/7000)))}}catch(e){}}
 $('#gez').onclick=()=>{const a=SITELER[canli][3];$('#tam').hidden=false;yukle2($('#tam iframe'),a);document.body.style.overflow='hidden'};
 $('#tam button').onclick=()=>{$('#tam').hidden=true;const f=$('#tam iframe');f.src='about:blank';document.body.style.overflow=''};
 const menuAc=a=>{$('#menu').hidden=!a;$('#ac').setAttribute('aria-expanded',a)};
