@@ -155,13 +155,13 @@ function ciz(){
 function tik(z){
   birikim+=Math.min(.05,(z-once)/1000||0);once=z;
   for(;birikim>=DT;birikim-=DT)adim();
-  ciz();requestAnimationFrame(tik);
+  ciz();if(!document.hidden)requestAnimationFrame(tik);
 }
 const yer=e=>({x:e.clientX,y:e.clientY-ph*.6});
 hero.onpointerdown=e=>{if(Math.hypot(e.clientX-P[N].x,e.clientY-P[N].y-ph*.5)>ph*.8)return;tut=yer(e);hero.setPointerCapture(e.pointerId)};
 hero.onpointermove=e=>{if(tut)tut=yer(e)};
 hero.onpointerup=hero.onpointercancel=()=>{tut=null;yas=0};
-let en=innerWidth;onresize=()=>{if(innerWidth!==en){en=innerWidth;boyut()}};boyut();requestAnimationFrame(tik);
+let en=innerWidth;onresize=()=>{if(innerWidth!==en){en=innerWidth;boyut()}};boyut();requestAnimationFrame(tik);document.addEventListener('visibilitychange',()=>{if(!document.hidden){once=performance.now();requestAnimationFrame(tik)}});
 
 const menu=$('#menu'),ac=$('#ac'),ayar=a=>{menu.classList.toggle('acik',a);ac.setAttribute('aria-expanded',a)};
 ac.onclick=()=>ayar(true);$('#kapat').onclick=()=>ayar(false);hero.addEventListener('pointerdown',()=>ayar(false));
