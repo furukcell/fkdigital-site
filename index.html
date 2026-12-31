@@ -112,18 +112,19 @@ V.innerHTML=SITELER.map(([a,t,r])=>`<article class="kart"><img class="fon" src="
 const K=[...V.children],n=K.length;
 // Web tasarımları için her kart bir ekranlık kaydırma alanı: boş uzun hero runway yok.
 $('#yol').style.height=((n+.35)*100)+'svh';
-let k=0,son=-9,kw=0,kh=0,sonKay=0;
-addEventListener('scroll',()=>sonKay=performance.now(),{passive:true});
+let k=0,son=-9,kw=0,kh=0,sonKay=0,snapTimer;
+const snapY=i=>{const y=$('#yol'),span=y.offsetHeight-innerHeight,step=n>1?i/(n-1):0;return y.offsetTop+span*(.08+.92*step)};
+addEventListener('scroll',()=>{sonKay=performance.now();clearTimeout(snapTimer);snapTimer=setTimeout(()=>{if(matchMedia('(max-aspect-ratio:1/1)').matches){const y=$('#yol'),span=y.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,(scrollY-y.offsetTop)/span));if(p<.07)return;const i=Math.min(n-1,Math.max(0,Math.round((p-.08)/.92*(n-1))));scrollTo({top:snapY(i),behavior:'smooth'})}},170),{passive:true});
 addEventListener('resize',()=>{son=-9;kw=0;cerceve&&cerceve.remove();cerceve=null;canli=-1});
 function kaydir(){const y=$('#yol'),p=Math.min(1,Math.max(0,-y.getBoundingClientRect().top/(y.offsetHeight-innerHeight)));k+=(p-k)*.18;if(Math.abs(p-k)<.0005)k=p;if(k===son)return;son=k;
 if(!kw){kw=K[0].clientWidth;kh=K[0].clientHeight}
-const hero=Math.min(1,k/.08);$('#giris').style.cssText=`opacity:${1-hero};transform:translateY(${-hero*18}vh)`;
-V.style.opacity=Math.min(1,Math.max(0,(k-.04)/.04));
-// Kart indeksini yuvarla: bir kaydırmada sonraki tasarım ortada tam oturur.
-const i=Math.min(n-1,Math.max(0,Math.round((k-.08)/.92*(n-1))));
-K.forEach((e,j)=>{const d=j-i,r=kw*.55,h=kh;e.style.visibility=Math.abs(d)>0?'hidden':'';
-e.style.transform=`translateY(0) translateZ(${-r}px) rotateY(0deg) translateZ(${r}px) rotateZ(0deg)`;
-e.style.zIndex=100;e.style.opacity=j===i?1:0})}
+const g=Math.min(1,k/.18);$('#giris').style.cssText=`opacity:${1-g};transform:translateY(${-g*30}vh)`;
+V.style.opacity=Math.min(1,Math.max(0,(k-.1)/.1));
+const x=Math.min(n-1,Math.max(-1,(k-.2)/.77*n-1)),f=x-Math.floor(x),i=x+(f*f*(3-2*f)-f)*.6;
+V.style.setProperty('--akis',(x*240)+'px');
+K.forEach((e,j)=>{const d=j-i,r=kw*.95,h=kh;e.style.visibility=Math.abs(d)>2?'hidden':'';
+e.style.transform=`translateY(${d*h*.55}px) translateZ(${-r}px) rotateY(${d*62}deg) translateZ(${r}px) rotateZ(${-d*5}deg)`;
+e.style.zIndex=100-Math.round(Math.abs(d)*10);e.style.opacity=Math.max(0,1-Math.abs(d)*.38)})}
 // Arka plan: hareket yalnız turkuaz ve amber (renkli) piksellerde, yani hatların üstünde
 const c=$('#bg'),gl=c.getContext('webgl'),dik=matchMedia('(max-aspect-ratio:1/1)'),foto=new Image();
 let U;
