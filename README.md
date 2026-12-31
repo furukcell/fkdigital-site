@@ -8,7 +8,7 @@ FK Digital'in web sitesi ve HTML tabanlı alt sayfalarını içeren statik web p
 .
 ├── index.html
 └── S/
-    ├── akin ci.html
+    ├── akinci.html
     ├── aliyenur.html
     ├── atici.html
     ├── cirak.html
@@ -17,8 +17,6 @@ FK Digital'in web sitesi ve HTML tabanlı alt sayfalarını içeren statik web p
     ├── meltem.html
     └── peynirguru.html
 ```
-
-> Alt sayfa dosya adları, repodaki gerçek dosya adlarıyla eşleşir.
 
 ## Teknolojiler
 
