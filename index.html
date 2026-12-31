@@ -147,7 +147,7 @@ const az=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const yukle2=(f,a)=>{f.src='s/'+a+'.html'};
 let canli=-1,cerceve,basla=0;
 function oynat(z){const y=$('#yol').getBoundingClientRect(),x=Math.min(n-1,(k-.2)/.77*n-1),j=Math.round(Math.max(0,x));
-const hedef=$('#tam').hidden&&!dik.matches&&k>.12&&y.bottom>innerHeight*.6&&Math.abs(x-j)<.3?j:-1;
+const hedef=$('#tam').hidden&&k>.12&&y.bottom>innerHeight*.6&&Math.abs(x-j)<.3?j:-1;
 if(hedef!==canli&&(hedef<0||z-sonKay>300)){cerceve&&cerceve.remove();cerceve=null;canli=hedef;$('#gez').hidden=hedef<0;
 if(hedef>=0){const e=K[hedef],dik=innerHeight>innerWidth,W=dik?390:1280,o=e.clientWidth/W,f=document.createElement('iframe');
 f.width=W;f.height=(e.clientHeight-(dik?66:0))/o;f.style.transform=`scale(${o})`;f.title=SITELER[hedef][0];
