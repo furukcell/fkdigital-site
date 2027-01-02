@@ -25,7 +25,7 @@ section{position:relative;padding:70px 20px;max-width:1000px;margin:auto;text-al
 .t{flex:0 0 200px;height:400px;box-sizing:border-box;scroll-snap-align:center;border:7px solid #020912;border-radius:34px;background:linear-gradient(165deg,#0f86e8,#0c3352 45%,#081321);display:flex;flex-direction:column;justify-content:flex-end;padding:18px;text-align:left;box-shadow:0 0 0 1px #2ee6c566}.t b{font-size:22px}
 #wa{display:inline-block;margin-top:20px;padding:15px 34px;border-radius:99px;background:#25d366;color:#04210f;font-weight:600}
 @media(prefers-reduced-motion:reduce){}
-.kart img{position:absolute;inset:0;object-fit:contain;object-position:center}.kart .fon{object-fit:cover;filter:blur(24px) brightness(.45);scale:1.2}
+.kart img{position:absolute;inset:0;object-fit:contain;object-position:center}.kart .fon{object-fit:cover;opacity:.3}
 @media(max-aspect-ratio:1/1){#vitrin{--w:min(70vw,44svh)}.kart{aspect-ratio:3/5;margin-top:calc(var(--w)*-.833)}.kart img:not(.fon){object-fit:cover;object-position:top}}
 @media(min-aspect-ratio:1/1){#vitrin{--w:min(72vw,640px,110svh)}.kart div{right:auto;width:30%;background:none;text-shadow:0 2px 8px #000}}
 @media(max-aspect-ratio:1/1){.kart img:not(.fon){height:calc(100% - 66px)}.kart div{height:66px;box-sizing:border-box;padding:10px 14px;background:#06111f}} 
@@ -248,7 +248,8 @@ let canli=-1,cerceve,basla=0;
 function oynat(z){const y=$('#yol').getBoundingClientRect(),x=Math.min(n-1,(k-.2)/.77*n-1),j=Math.round(Math.max(0,x));
 const hedef=$('#tam').hidden&&k>.12&&y.bottom>innerHeight*.6&&Math.abs(x-j)<.3?j:-1;
 if(hedef!==canli&&(hedef<0||z-sonKay>300)){cerceve&&cerceve.remove();cerceve=null;canli=hedef;$('#gez').hidden=hedef<0;
-if(hedef>=0&&!matchMedia('(max-aspect-ratio:1/1)').matches){const e=K[hedef],dik=innerHeight>innerWidth,W=dik?390:1280,o=e.clientWidth/W,f=document.createElement('iframe');
+if(false){ // canlı önizleme kapalı: PC'de kasıyordu, site 'Siteyi gez' ile açılır
+const e=K[hedef],dik=innerHeight>innerWidth,W=dik?390:1280,o=e.clientWidth/W,f=document.createElement('iframe');
 f.width=W;f.height=(e.clientHeight-(dik?66:0))/o;f.style.transform=`scale(${o})`;f.title=SITELER[hedef][0];
 f.onload=()=>{f.style.opacity=1;basla=performance.now()};yukle2(f,SITELER[hedef][3]);e.appendChild(f);cerceve=f}}
 if(cerceve&&cerceve.style.opacity==1)try{const w=cerceve.contentWindow,d=w.document.documentElement,max=d.scrollHeight-w.innerHeight;
@@ -287,8 +288,8 @@ const mobilGPU=matchMedia('(max-aspect-ratio:1/1)');
 if(!$('#tam').hidden||document.hidden)return;
 kaydir();oynat(z); // kart hareketi her karede
 const r=$('#yol').getBoundingClientRect(),vitrinde=k>.12&&r.bottom>0;
-if(z-kare<(mobilGPU.matches?(vitrinde?100:42):32))return;kare=z; // kartlar ekrandayken arka plan yavaşlar
-if(U){const d=mobilGPU.matches?0.68:Math.min(.85,1280/c.clientWidth),w=c.clientWidth*d|0,h=c.clientHeight*d|0;if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}
+if(z-kare<(mobilGPU.matches?(vitrinde?100:42):(vitrinde?100:50)))return;kare=z; // kartlar ekrandayken arka plan yavaşlar
+if(U){const d=mobilGPU.matches?0.68:Math.min(.6,960/c.clientWidth),w=c.clientWidth*d|0,h=c.clientHeight*d|0;if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}
 gl.uniform2f(U('e'),w,h);gl.uniform1f(U('t'),az?0:z/1000);gl.uniform1f(U('k'),k);gl.drawArrays(4,0,3)}})(0);
 </script><script>
 // Ziyaretçi sayacı: goatcounter.com'da aldığın kodu tırnakların içine yaz (örn. 'fkdigital')
